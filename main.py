@@ -23,6 +23,8 @@ def validate(text: str) -> None:
         raise TypeError("entry text must be a string")
     if not text.strip():
         raise ValueError("entry text must not be empty")
+    if text != text.strip():
+        raise ValueError("entry text must not have leading/trailing whitespace")
     if len(text) > LIMIT:
         raise ValueError(f"entry text is {len(text)} characters; limit is {LIMIT}")
     if "\n" in text or "\r" in text:
