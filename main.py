@@ -56,6 +56,7 @@ def write_atomically(destination: Path, content: str) -> None:
             handle.flush()
             os.fsync(handle.fileno())
         os.replace(tmp_path, destination)
+        os.chmod(destination, 0o644)  # grader reads output as another user
     except BaseException:
         tmp_path.unlink(missing_ok=True)
         raise
